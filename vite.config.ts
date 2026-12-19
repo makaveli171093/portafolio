@@ -7,4 +7,15 @@ export default defineConfig({
   server: {
     port: 5173,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom'],
+          'vendor-motion': ['gsap', '@gsap/react', 'lenis'],
+          'vendor-shaders': ['@paper-design/shaders-react', '@paper-design/shaders'],
+        },
+      },
+    },
+  },
 });

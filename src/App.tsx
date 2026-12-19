@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SiteDataProvider } from './context/SiteDataContext';
+import { SmoothScroll } from './components/SmoothScroll';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { CatalogSection } from './components/CatalogSection';
@@ -30,45 +31,51 @@ function AppShell() {
   const handleCustomizeProduct = (product: ProductItem) => {
     setSelectedProduct(null);
     setBuilderBaseProduct(product);
-    const el = document.getElementById('arma-tu-idea');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    setTimeout(() => {
+      const el = document.getElementById('cotizar');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 60);
   };
 
+  const scrollLocked = Boolean(selectedProduct) || adminOpen;
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-[#070b14] dark:text-slate-100">
-      <Navbar onOpenAdmin={() => setAdminOpen(true)} />
+    <SmoothScroll locked={scrollLocked}>
+      <div className="min-h-screen bg-[#f6f8fc] text-slate-900 transition-colors dark:bg-[#060a14] dark:text-slate-100">
+        <Navbar onOpenAdmin={() => setAdminOpen(true)} />
 
-      <main>
-        <HeroSection onSelectProduct={setSelectedProduct} />
-        <CatalogSection onSelectProduct={setSelectedProduct} />
-        <ProjectBuilderSection
-          preselectedProduct={builderBaseProduct}
-          onClearPreselected={() => setBuilderBaseProduct(null)}
+        <main>
+          <HeroSection onSelectProduct={setSelectedProduct} />
+          <CatalogSection onSelectProduct={setSelectedProduct} />
+          <ProjectBuilderSection
+            preselectedProduct={builderBaseProduct}
+            onClearPreselected={() => setBuilderBaseProduct(null)}
+          />
+          <ServicesAndProcessSection />
+        </main>
+
+        <ContactFooter onOpenAdmin={() => setAdminOpen(true)} />
+        <FloatingWhatsApp />
+
+        <ProductDetailModal
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+          onCustomizeProduct={handleCustomizeProduct}
         />
-        <ServicesAndProcessSection />
-      </main>
 
-      <ContactFooter onOpenAdmin={() => setAdminOpen(true)} />
-      <FloatingWhatsApp />
-
-      <ProductDetailModal
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-        onCustomizeProduct={handleCustomizeProduct}
-      />
-
-      <AdminPanel
-        open={adminOpen}
-        onClose={() => {
-          setAdminOpen(false);
-          if (window.location.hash === '#admin') {
-            window.history.replaceState(null, '', window.location.pathname);
-          }
-        }}
-      />
-    </div>
+        <AdminPanel
+          open={adminOpen}
+          onClose={() => {
+            setAdminOpen(false);
+            if (window.location.hash === '#admin') {
+              window.history.replaceState(null, '', window.location.pathname);
+            }
+          }}
+        />
+      </div>
+    </SmoothScroll>
   );
 }
 

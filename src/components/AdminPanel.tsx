@@ -187,6 +187,7 @@ export function AdminPanel({ open, onClose }: AdminPanelProps) {
       aria-label="Panel de Administración HelpTech_LP"
     >
       <div
+        data-lenis-prevent
         className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#0b1222]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -324,7 +325,7 @@ export function AdminPanel({ open, onClose }: AdminPanelProps) {
                       onChange={(v) => updateCompany({ slogan: v })}
                     />
                     <Field
-                      label="Etiqueta superior del Hero"
+                      label="Etiqueta interna (opcional)"
                       value={data.company.heroEyebrow}
                       onChange={(v) => updateCompany({ heroEyebrow: v })}
                     />

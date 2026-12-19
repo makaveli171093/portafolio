@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { DEFAULT_SITE_DATA } from '../data/defaultSiteData';
 import type { CompanyInfo, ProductItem, SiteData } from '../types/site';
 
-const STORAGE_KEY = 'helptech_lp_site_data_v1';
+const STORAGE_KEY = 'helptech_lp_site_data_v2';
 const THEME_KEY = 'helptech_lp_theme';
 
 export type ThemeMode = 'dark' | 'light';

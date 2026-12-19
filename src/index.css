@@ -12,52 +12,61 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    /* Lenis owns smooth scrolling; scroll-padding-top aligns anchor landings below sticky navbar */
+    scroll-padding-top: 80px;
     font-family: var(--font-sans);
+    caret-color: var(--brand-primary);
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--brand-primary) 28%, transparent);
+    color: inherit;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    text-wrap: balance;
   }
 
   .font-mono-tech {
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
   }
 }
 
-/* Subtle tech grid background */
-.bg-tech-grid {
-  background-size: 40px 40px;
-  background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
-}
-
-.dark .bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-}
-
-/* Brand gradient utility driven by CSS variables */
-.brand-gradient-text {
-  background: linear-gradient(120deg, var(--brand-primary), var(--brand-accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .brand-btn-primary {
-  background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
-  box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--brand-primary) 55%, transparent);
+  background-color: var(--brand-primary);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--brand-primary) 65%, transparent);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .brand-btn-primary:hover {
   filter: brightness(1.08);
-  box-shadow: 0 12px 28px -6px color-mix(in srgb, var(--brand-primary) 70%, transparent);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--brand-primary) 75%, transparent);
 }
 
-/* Custom sleek scrollbar */
+.brand-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Crisp themed scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -68,20 +77,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.35);
+  background: rgba(100, 116, 139, 0.32);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(37, 99, 235, 0.55);
-}
-
-/* Animated sheen for live preview cards */
-@keyframes pulse-soft {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
-}
-
-.animate-pulse-soft {
-  animation: pulse-soft 3s ease-in-out infinite;
+  background: color-mix(in srgb, var(--brand-primary) 65%, transparent);
 }
