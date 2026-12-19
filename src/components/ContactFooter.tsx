@@ -40,10 +40,10 @@ export function ContactFooter({ onOpenAdmin }: ContactFooterProps) {
           />
           <div className="relative grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">
+              <h2 className="font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-5xl">
                 Hablemos de tu próximo proyecto.
               </h2>
-              <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-slate-200 sm:text-base">
+              <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-slate-300">
                 Solicita una demostración en vivo o cuéntanos qué proceso deseas digitalizar.
               </p>
             </div>

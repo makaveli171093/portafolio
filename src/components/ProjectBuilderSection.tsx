@@ -133,10 +133,10 @@ export function ProjectBuilderSection({
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="builder-block max-w-xl">
-          <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-slate-950 sm:text-4xl dark:text-white">
+          <h2 className="font-display text-4xl font-extrabold tracking-[-0.035em] text-slate-950 sm:text-5xl lg:text-[3.35rem] dark:text-white">
             Arma tu proyecto
           </h2>
-          <p className="mt-2.5 text-base text-slate-600 dark:text-slate-300">
+          <p className="mt-2.5 text-sm text-slate-500 sm:text-[15px] dark:text-slate-400">
             Elige lo que necesitas y envíanos tu base para recibir una propuesta.
           </p>
         </div>
@@ -191,7 +191,7 @@ export function ProjectBuilderSection({
                       <p className="text-sm font-bold text-slate-950 dark:text-white">
                         {opt.label}
                       </p>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                      <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                         {opt.desc}
                       </p>
                     </button>

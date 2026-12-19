@@ -26,14 +26,10 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
     () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const tl = gsap.timeline({ defaults: { ease: 'expo.out', duration: 0.85 } });
+        const tl = gsap.timeline({ defaults: { ease: 'expo.out', duration: 0.75 } });
         tl.addLabel('open')
-          .from('.hero-copy > *', { y: 24, autoAlpha: 0, stagger: 0.09 }, 'open')
-          .from(
-            '.hero-stage',
-            { y: 28, scale: 0.985, autoAlpha: 0, duration: 0.95 },
-            'open+=0.14'
-          );
+          .from('.hero-copy > *', { y: 20, autoAlpha: 0, stagger: 0.08 }, 'open')
+          .from('.hero-stage', { y: 24, autoAlpha: 0, duration: 0.85 }, 'open+=0.12');
       });
     },
     { scope: heroRef }
@@ -52,13 +48,13 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
       />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        {/* Left copy — readable in 3 seconds, zero eyebrows/metrics fluff */}
-        <div className="hero-copy lg:col-span-5">
-          <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-slate-950 sm:text-5xl lg:text-[3.5rem] dark:text-white">
+        {/* Left copy — monumental primary headline + compact secondary details */}
+        <div className="hero-copy lg:col-span-6">
+          <h1 className="font-display text-5xl font-extrabold leading-[0.96] tracking-[-0.04em] text-slate-950 sm:text-6xl lg:text-[4.6rem] dark:text-white">
             {company.heroTitle}
           </h1>
 
-          <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          <p className="mt-6 max-w-[38ch] text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
             {company.heroSubtitle}
           </p>
 
@@ -72,16 +68,20 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
             </a>
             <a
               href="#cotizar"
-              className="inline-flex items-center rounded-xl border border-slate-300/90 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-900 transition hover:border-slate-500 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:border-slate-500"
+              className="inline-flex items-center rounded-xl border border-slate-300/90 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition hover:border-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-500"
             >
               Cotizar proyecto
             </a>
           </div>
+
+          <p className="mt-6 text-xs text-slate-500 dark:text-slate-400">
+            {company.location} · Licencia, SaaS o desarrollo a medida
+          </p>
         </div>
 
-        {/* Right live stage */}
-        <div className="hero-stage lg:col-span-7">
-          <div className="rounded-2xl border border-slate-200/90 bg-white/92 p-3 shadow-2xl shadow-slate-950/10 backdrop-blur-sm dark:border-slate-800/90 dark:bg-[#0b1222]/92 dark:shadow-black/50">
+        {/* Right live stage — crisp solid surface for fast 60fps scroll */}
+        <div className="hero-stage lg:col-span-6">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-3 shadow-2xl shadow-slate-950/10 dark:border-slate-800 dark:bg-[#0b1222] dark:shadow-black/50">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
               <div className="flex flex-wrap gap-1.5">
                 {spotlightPool.slice(0, 4).map((prod, idx) => (
@@ -89,7 +89,7 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
                     key={prod.id}
                     type="button"
                     onClick={() => setSpotlightIdx(idx)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
                       idx === spotlightIdx % spotlightPool.length
                         ? 'bg-slate-950 text-white dark:bg-blue-600'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-700'
@@ -103,7 +103,7 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
                 <button
                   type="button"
                   onClick={() => onSelectProduct(activeProduct)}
-                  className="text-xs font-semibold text-blue-600 transition hover:underline dark:text-sky-400"
+                  className="text-[11px] font-semibold text-blue-600 transition hover:underline dark:text-sky-400"
                 >
                   Abrir ficha
                 </button>
@@ -112,7 +112,7 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
 
             {activeProduct && (
               <>
-                <div className="h-[285px] sm:h-[320px]">
+                <div className="h-[270px] sm:h-[305px]">
                   <ProductMediaRenderer key={activeProduct.id} product={activeProduct} />
                 </div>
 
@@ -121,14 +121,14 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
                     <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
                       {activeProduct.name}
                     </p>
-                    <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                    <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
                       {activeProduct.tagline}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => onSelectProduct(activeProduct)}
-                    className="shrink-0 rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
+                    className="shrink-0 rounded-lg border border-slate-300 px-3 py-1.5 text-[11px] font-semibold text-slate-800 transition hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
                   >
                     Ver detalle
                   </button>

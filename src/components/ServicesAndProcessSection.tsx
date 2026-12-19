@@ -50,10 +50,10 @@ export function ServicesAndProcessSection() {
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
-          <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-slate-950 sm:text-4xl dark:text-white">
+          <h2 className="font-display text-4xl font-extrabold tracking-[-0.035em] text-slate-950 sm:text-5xl dark:text-white">
             Cómo trabajamos
           </h2>
-          <p className="mt-3 max-w-[40ch] text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="mt-3 max-w-[38ch] text-sm leading-relaxed text-slate-500 sm:text-[15px] dark:text-slate-400">
             Relevamos tu proceso, te mostramos una vista previa funcional y entregamos tu plataforma lista para usar.
           </p>
         </div>
@@ -61,10 +61,10 @@ export function ServicesAndProcessSection() {
         <div className="divide-y divide-slate-200/90 lg:col-span-7 dark:divide-slate-800">
           {CAPABILITIES.map((cap) => (
             <div key={cap.title} className="cap-row py-6 first:pt-0 last:pb-0">
-              <h3 className="font-display text-lg font-bold text-slate-950 dark:text-white">
+              <h3 className="font-display text-xl font-extrabold tracking-[-0.02em] text-slate-950 dark:text-white">
                 {cap.title}
               </h3>
-              <p className="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-1.5 max-w-[56ch] text-xs leading-relaxed text-slate-500 sm:text-[13px] dark:text-slate-400">
                 {cap.desc}
               </p>
             </div>

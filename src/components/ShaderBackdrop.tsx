@@ -1,4 +1,4 @@
-import React, { Component, useEffect, useState } from 'react';
+import React, { Component, useEffect, useRef, useState } from 'react';
 import { GrainGradient, MeshGradient } from '@paper-design/shaders-react';
 import type { ThemeMode } from '../context/SiteDataContext';
 
@@ -14,6 +14,25 @@ function usePrefersReducedMotion(): boolean {
   }, []);
 
   return reduced;
+}
+
+function useInViewport(ref: React.RefObject<HTMLDivElement | null>): boolean {
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { rootMargin: '120px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  return inView;
 }
 
 class ShaderErrorBoundary extends Component<
@@ -38,7 +57,10 @@ export function HeroShaderBackdrop({
   primaryColor: string;
   accentColor: string;
 }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const reduceMotion = usePrefersReducedMotion();
+  const inView = useInViewport(wrapRef);
+  const activeSpeed = inView && !reduceMotion ? (theme === 'dark' ? 0.2 : 0.14) : 0;
 
   const fallback = (
     <div
@@ -54,6 +76,7 @@ export function HeroShaderBackdrop({
 
   return (
     <div
+      ref={wrapRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
@@ -63,10 +86,12 @@ export function HeroShaderBackdrop({
             colors={['#0b1936', primaryColor, '#16356b', accentColor]}
             colorBack="#060a14"
             softness={0.78}
-            intensity={0.34}
-            noise={0.18}
+            intensity={0.32}
+            noise={0.16}
             shape="corners"
-            speed={reduceMotion ? 0 : 0.22}
+            speed={activeSpeed}
+            minPixelRatio={1}
+            maxPixelCount={960 * 540}
             style={{ width: '100%', height: '100%' }}
           />
         ) : (
@@ -74,15 +99,16 @@ export function HeroShaderBackdrop({
             colors={['#dbeafe', '#e0f2fe', '#eef2ff']}
             colorBack="#f6f8fc"
             softness={0.85}
-            intensity={0.28}
-            noise={0.1}
+            intensity={0.26}
+            noise={0.08}
             shape="corners"
-            speed={reduceMotion ? 0 : 0.16}
+            speed={activeSpeed}
+            minPixelRatio={1}
+            maxPixelCount={960 * 540}
             style={{ width: '100%', height: '100%' }}
           />
         )}
       </ShaderErrorBoundary>
-      {/* Subtle scrim to guarantee >= 4.5:1 text contrast */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#f6f8fc] dark:to-[#060a14]" />
     </div>
   );
@@ -95,7 +121,9 @@ export function CtaShaderBackdrop({
   primaryColor: string;
   accentColor: string;
 }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const reduceMotion = usePrefersReducedMotion();
+  const inView = useInViewport(wrapRef);
 
   const fallback = (
     <div
@@ -108,15 +136,18 @@ export function CtaShaderBackdrop({
 
   return (
     <div
+      ref={wrapRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       <ShaderErrorBoundary fallback={fallback}>
         <MeshGradient
           colors={['#060d1f', '#0f2557', primaryColor, accentColor]}
-          distortion={0.62}
-          swirl={0.22}
-          speed={reduceMotion ? 0 : 0.18}
+          distortion={0.6}
+          swirl={0.2}
+          speed={inView && !reduceMotion ? 0.16 : 0}
+          minPixelRatio={1}
+          maxPixelCount={800 * 450}
           style={{ width: '100%', height: '100%' }}
         />
       </ShaderErrorBoundary>

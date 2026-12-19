@@ -45,8 +45,9 @@ export function SmoothScroll({
       ref={lenisRef}
       options={{
         autoRaf: false,
-        lerp: 0.095,
-        anchors: { offset: -76 },
+        lerp: 0.16,
+        wheelMultiplier: 1.2,
+        anchors: { offset: -72 },
         allowNestedScroll: true,
         respectReducedMotion: true,
       }}

@@ -37,6 +37,7 @@ export function ProductMediaRenderer({ product, compact = false }: ProductMediaR
               src={currentMedia.url}
               alt={currentMedia.caption || product.name}
               loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           )}
